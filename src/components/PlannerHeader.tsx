@@ -92,6 +92,8 @@ export function PlannerHeader({
           <a className="planner-nav-action" href="/templates">
             Templates
           </a>
+          <CloudPlansControls roadmap={roadmap} onLoad={onCloudLoad} planContextVersion={planContextVersion} />
+          
           <AuthControls variant="planner" />
           <button 
             className="planner-nav-action" 
@@ -136,7 +138,7 @@ export function PlannerHeader({
         </div>
 
         <div className="controls">
-          <CloudPlansControls roadmap={roadmap} onLoad={onCloudLoad} planContextVersion={planContextVersion} />
+          
           <div className="timeline-range-picker" aria-label="Timeline range">
             <label className="year-field">
               <span>From</span>
