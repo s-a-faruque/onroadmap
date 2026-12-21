@@ -34,6 +34,8 @@ interface PlannerHeaderProps {
   onExportPdf: () => void;
   onImport: (event: ChangeEvent<HTMLInputElement>) => void;
   onCloudLoad: (roadmap: RoadmapState) => void;
+  onNewRoadmap: () => void;
+  planContextVersion: number;
 }
 
 export function PlannerHeader({
@@ -65,6 +67,8 @@ export function PlannerHeader({
   onExportPdf,
   onImport,
   onCloudLoad,
+  onNewRoadmap,
+  planContextVersion,
 }: PlannerHeaderProps) {
   const enabledSnapModes = appConfig.controls.snapModes;
   return (
@@ -81,6 +85,9 @@ export function PlannerHeader({
             onClick={() => window.location.hash = ''}
           >
             Overview
+          </button>
+          <button className="planner-nav-action" type="button" onClick={onNewRoadmap}>
+            + Start From Scratch
           </button>
           <a className="planner-nav-action" href="/templates">
             Templates
@@ -129,7 +136,7 @@ export function PlannerHeader({
         </div>
 
         <div className="controls">
-          <CloudPlansControls roadmap={roadmap} onLoad={onCloudLoad} />
+          <CloudPlansControls roadmap={roadmap} onLoad={onCloudLoad} planContextVersion={planContextVersion} />
           <div className="timeline-range-picker" aria-label="Timeline range">
             <label className="year-field">
               <span>From</span>

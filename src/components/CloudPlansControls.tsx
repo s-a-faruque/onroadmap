@@ -8,9 +8,10 @@ import type { RoadmapState } from '../types';
 interface CloudPlansControlsProps {
   roadmap: RoadmapState;
   onLoad: (roadmap: RoadmapState) => void;
+  planContextVersion: number;
 }
 
-export function CloudPlansControls({ roadmap, onLoad }: CloudPlansControlsProps) {
+export function CloudPlansControls({ roadmap, onLoad, planContextVersion }: CloudPlansControlsProps) {
   const [user, setUser] = useState<User | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [plans, setPlans] = useState<CloudRoadmap[]>([]);
@@ -42,6 +43,13 @@ export function CloudPlansControls({ roadmap, onLoad }: CloudPlansControlsProps)
   useEffect(() => {
     setPlanName((currentName) => currentPlanId ? currentName : roadmap.title);
   }, [roadmap.title, currentPlanId]);
+
+  useEffect(() => {
+    setCurrentPlanId(null);
+    setPlanName(roadmap.title);
+    setMessage('');
+    setErrorMessage('');
+  }, [planContextVersion]);
 
   useEffect(() => {
     setDirectSaveStatus((currentStatus) => currentStatus === 'saved' ? 'idle' : currentStatus);

@@ -7,9 +7,10 @@ interface TemplatesPageProps {
   templates: RoadmapTemplate[];
   initialStartValue: string;
   onUseTemplate: (templateId: string, startValue: string) => void;
+  onCreateBlankRoadmap: () => void;
 }
 
-export function TemplatesPage({ templates, initialStartValue, onUseTemplate }: TemplatesPageProps) {
+export function TemplatesPage({ templates, initialStartValue, onUseTemplate, onCreateBlankRoadmap }: TemplatesPageProps) {
   const [startValue, setStartValue] = useState(initialStartValue);
 
   return (
@@ -23,10 +24,15 @@ export function TemplatesPage({ templates, initialStartValue, onUseTemplate }: T
             </>
           )}
         </a>
-        <a className="templates-back-link" href="/">
-          <ArrowLeft size={16} />
-          Back to overview
-        </a>
+        <div className="templates-nav-actions">
+          <button className="templates-back-link" type="button" onClick={onCreateBlankRoadmap}>
+            Start from scratch
+          </button>
+          <a className="templates-back-link" href="/">
+            <ArrowLeft size={16} />
+            Back to overview
+          </a>
+        </div>
       </header>
 
       <section className="templates-content">

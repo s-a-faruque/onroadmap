@@ -15,9 +15,10 @@ import { AuthControls } from './AuthControls';
 
 interface LandingPageTWProps {
   onOpenPlanner: () => void;
+  onCreateBlankRoadmap: () => void;
 }
 
-export function LandingPageTW({ onOpenPlanner }: LandingPageTWProps) {
+export function LandingPageTW({ onOpenPlanner, onCreateBlankRoadmap }: LandingPageTWProps) {
   const features = [
     {
       icon: BarChart3,
@@ -81,6 +82,13 @@ export function LandingPageTW({ onOpenPlanner }: LandingPageTWProps) {
 
           <div className="flex items-center gap-2">
             <AuthControls variant="landing" />
+            <button
+              type="button"
+              onClick={onCreateBlankRoadmap}
+              className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+            >
+              New plan
+            </button>
             <button
               type="button"
               onClick={onOpenPlanner}

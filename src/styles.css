@@ -2424,11 +2424,21 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
   transition: color 160ms ease;
+  cursor: pointer;
+}
+
+.templates-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
 
 .templates-back-link:hover {
@@ -2709,6 +2719,10 @@ select {
 
   .templates-nav {
     min-height: 66px;
+  }
+
+  .templates-nav-actions {
+    gap: 12px;
   }
 
   .templates-heading {

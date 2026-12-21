@@ -111,6 +111,16 @@ function createInitialState(year: number, startMonth: number, monthSpan: number)
   };
 }
 
+function createBlankRoadmap(year: number): RoadmapState {
+  return {
+    title: 'Untitled roadmap',
+    subtitle: 'Plan your next initiative',
+    year,
+    lanes: [{ id: crypto.randomUUID(), name: 'Lane 1' }],
+    tasks: [],
+  };
+}
+
 function normalizeRoadmap(roadmap: RoadmapState): RoadmapState {
   return {
     ...roadmap,
@@ -214,6 +224,7 @@ function App() {
   const [showLanding, setShowLanding] = useState(() => !sharedToken && window.location.hash !== '#planner');
   const [isReadOnlyShare, setIsReadOnlyShare] = useState(Boolean(sharedToken));
   const [sharedLoadError, setSharedLoadError] = useState('');
+  const [planContextVersion, setPlanContextVersion] = useState(0);
   const [timelineRangeSelection, setTimelineRangeSelection] = useState(getInitialTimelineRange);
   const timelineStartMonth = timelineRangeSelection.start.monthIndex;
   const configuredStartYear = timelineRangeSelection.start.year;
@@ -427,8 +438,10 @@ function App() {
       <TemplatesPage
         templates={ROADMAP_TEMPLATES}
         initialStartValue={getMonthInputValue(timelineRangeSelection.start)}
+        onCreateBlankRoadmap={startNewRoadmap}
         onUseTemplate={(templateId, startValue) => {
           applyTemplate(templateId, startValue);
+          setPlanContextVersion((version) => version + 1);
           window.history.pushState({}, '', '/#planner');
           setShowLanding(false);
         }}
@@ -437,7 +450,12 @@ function App() {
   }
 
   if (showLanding) {
-    return <LandingPageTW onOpenPlanner={() => { window.location.hash = 'planner'; }} />;
+    return (
+      <LandingPageTW
+        onOpenPlanner={() => { window.location.hash = 'planner'; }}
+        onCreateBlankRoadmap={startNewRoadmap}
+      />
+    );
   }
 
   if (isReadOnlyShare) {
@@ -849,6 +867,17 @@ function App() {
     updateRoadmap(() => buildRoadmapFromTemplate(template, nextStart.year, nextStart.monthIndex), true);
   }
 
+  function startNewRoadmap() {
+    const newRoadmap = createBlankRoadmap(timelineRangeSelection.start.year);
+    undoStackRef.current = [];
+    roadmapRef.current = newRoadmap;
+    setRoadmap(newRoadmap);
+    setPlanContextVersion((version) => version + 1);
+    setIsReadOnlyShare(false);
+    window.history.pushState({}, '', '/#planner');
+    setShowLanding(false);
+  }
+
   function recordUndoStep() {
     undoStackRef.current = [...undoStackRef.current.slice(-(MAX_UNDO_STEPS - 1)), roadmapRef.current];
   }
@@ -909,6 +938,8 @@ function App() {
         onExportPdf={exportRoadmapPdf}
         onImport={importRoadmap}
         onCloudLoad={(cloudRoadmap) => updateRoadmap(() => normalizeRoadmap(cloudRoadmap), false)}
+        onNewRoadmap={startNewRoadmap}
+        planContextVersion={planContextVersion}
       />
       <RoadmapTimeline
         roadmap={roadmap}
