@@ -86,9 +86,7 @@ export function PlannerHeader({
           >
             Overview
           </button>
-          <button className="planner-nav-action" type="button" onClick={onNewRoadmap}>
-            + Start From Scratch
-          </button>
+          
           <a className="planner-nav-action" href="/templates">
             Templates
           </a>
@@ -159,8 +157,13 @@ export function PlannerHeader({
           </div>
 
           <button type="button" className="icon-button" onClick={onUndo} disabled={!canUndo} title="Undo" aria-label="Undo"><Undo2 size={18} /></button>
-          {!printFriendly && <button type="button" className="primary-add-task-button" onClick={onAddTask} title="Add task"><Plus size={18} /><span>Add task</span></button>}
-          {!printFriendly && <button type="button" className="icon-button add-lane-button" onClick={onAddLane} title="Add swimlane" aria-label="Add swimlane"><Plus size={18} /><span>Add swimlane</span></button>}
+          <div className="roadmap-create-actions" aria-label="Roadmap creation actions">
+            <button className="planner-nav-action" type="button" onClick={onNewRoadmap}>
+              + Start from scratch
+            </button>
+            {!printFriendly && <button type="button" className="icon-button add-lane-button" onClick={onAddLane} title="Add swimlane" aria-label="Add swimlane"><Plus size={18} /><span>Add swimlane</span></button>}
+            {!printFriendly && <button type="button" className="primary-add-task-button" onClick={onAddTask} title="Add task"><Plus size={18} /><span>Add task</span></button>}
+          </div>
           <details className="export-menu">
             <summary className="export-menu-trigger" aria-label="Export and print options">
               <Printer size={16} />
