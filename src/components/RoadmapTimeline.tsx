@@ -60,6 +60,7 @@ interface RoadmapTimelineProps {
   onDeleteTask: (taskId: string) => void;
   onLaneChange: (laneId: string, name: string) => void;
   onDeleteLane: (laneId: string) => void;
+  onAddLane?: () => void;
   onAddTask: (laneId: string) => void;
   onCreateTask: (laneId: string, startDay: number, endDay: number) => void;
 }
@@ -87,6 +88,7 @@ export function RoadmapTimeline({
   roadmap, timelineDesign, timelineRef, timelineView, snapMode, timelineYear, timelineStartMonth, timelineMonthSpan,
   dayCount, dayWidth, timelineWidth, months, quarters, weeks, days, draggingTaskId,
   printFriendly, readOnly = false, onStartDrag, onTaskChange, onDeleteTask, onLaneChange, onDeleteLane, onAddTask, onCreateTask,
+  onAddLane,
 }: RoadmapTimelineProps) {
   const laneTaskLayouts = useMemo(() => getLaneTaskLayouts(roadmap, timelineYear, timelineStartMonth, timelineMonthSpan), [roadmap, timelineYear, timelineStartMonth, timelineMonthSpan]);
   const [expandedTaskId, setExpandedTaskId] = useState<string | null>(null);
@@ -207,6 +209,12 @@ export function RoadmapTimeline({
           <div className={`timeline-header ${timelineView === 'week' ? 'weekly-header' : ''} ${timelineView === 'day' ? 'daily-header' : ''}`}>
             <div className="lane-header" style={{ width: laneLabelWidth, flexBasis: laneLabelWidth }}>
               <span>Swimlanes</span>
+              {!printFriendly && !readOnly && onAddLane && (
+                <button type="button" className="add-lane-button" onClick={onAddLane} title="Add swimlane" aria-label="Add swimlane">
+                  <Plus size={15} />
+                  <span>Add swimlane</span>
+                </button>
+              )}
               {!printFriendly && <button type="button" className="lane-resizer" aria-label="Resize lane labels" onPointerDown={handleLaneLabelResize} />}
             </div>
             <div className="date-header" style={{ width: timelineWidth }}>

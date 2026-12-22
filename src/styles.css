@@ -1530,27 +1530,6 @@ select {
   font-size: 0.85rem;
 }
 
-.primary-add-task-button {
-  display: inline-flex;
-  min-height: 42px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 15px;
-  border: 1px solid var(--green);
-  border-radius: 8px;
-  background: var(--green);
-  color: var(--paper);
-  font-size: 0.9rem;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.primary-add-task-button:hover {
-  border-color: var(--ink);
-  background: var(--ink);
-}
-
 .hidden-input {
   display: none;
 }
@@ -1641,13 +1620,33 @@ select {
 
 .lane-header {
   position: relative;
-  display: grid;
-  place-items: center start;
-  padding-left: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding-left: 12px;
+  padding-right: 8px;
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 900;
   text-transform: uppercase;
+}
+
+.lane-header .add-lane-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 34px;
+  padding: 0 6px;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  text-transform: none;
 }
 
 .lane-resizer {

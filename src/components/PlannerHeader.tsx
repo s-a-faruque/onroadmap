@@ -1,5 +1,5 @@
 import { ChangeEvent, RefObject } from 'react';
-import { ChevronDown, Download, FileDown, Moon, PanelsTopLeft, Plus, Printer, Sun, Undo2, Upload } from 'lucide-react';
+import { ChevronDown, Download, FileDown, Moon, PanelsTopLeft, Printer, Sun, Undo2, Upload } from 'lucide-react';
 import { appConfig } from '../appConfig';
 import { AuthControls } from './AuthControls';
 import { CloudPlansControls } from './CloudPlansControls';
@@ -28,8 +28,6 @@ interface PlannerHeaderProps {
   onTogglePrintFriendly: () => void;
   onUndo: () => void;
   canUndo: boolean;
-  onAddTask: () => void;
-  onAddLane: () => void;
   onExport: () => void;
   onExportPdf: () => void;
   onImport: (event: ChangeEvent<HTMLInputElement>) => void;
@@ -61,8 +59,6 @@ export function PlannerHeader({
   onTogglePrintFriendly,
   onUndo,
   canUndo,
-  onAddTask,
-  onAddLane,
   onExport,
   onExportPdf,
   onImport,
@@ -161,8 +157,6 @@ export function PlannerHeader({
             <button className="planner-nav-action" type="button" onClick={onNewRoadmap}>
               + Start from scratch
             </button>
-            {!printFriendly && <button type="button" className="icon-button add-lane-button" onClick={onAddLane} title="Add swimlane" aria-label="Add swimlane"><Plus size={18} /><span>Add swimlane</span></button>}
-            {!printFriendly && <button type="button" className="primary-add-task-button" onClick={onAddTask} title="Add task"><Plus size={18} /><span>Add task</span></button>}
           </div>
           <details className="export-menu">
             <summary className="export-menu-trigger" aria-label="Export and print options">

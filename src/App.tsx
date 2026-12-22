@@ -927,13 +927,6 @@ function App() {
         onTogglePrintFriendly={() => setPrintFriendly((current) => !current)}
         onUndo={undoRoadmap}
         canUndo={undoStackRef.current.length > 0}
-        onAddTask={() => {
-          const defaultLane = roadmap.lanes[0];
-          if (defaultLane) {
-            addTask(defaultLane.id);
-          }
-        }}
-        onAddLane={addLane}
         onExport={exportRoadmap}
         onExportPdf={exportRoadmapPdf}
         onImport={importRoadmap}
@@ -967,6 +960,7 @@ function App() {
           lanes: currentRoadmap.lanes.map((lane) => lane.id === laneId ? { ...lane, name } : lane),
         }))}
         onDeleteLane={deleteLane}
+        onAddLane={addLane}
         onAddTask={addTask}
         onCreateTask={addTask}
       />
