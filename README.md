@@ -15,6 +15,12 @@ A lightweight, responsive 1-year roadmap planner for dragging and stretching pro
 - LocalStorage autosave plus complete JSON export/import.
 - Multi-page PDF download of the full roadmap timeline, with selectable page breaks across one to four pages wide.
 
+## Wishlist
+
+- Feature: Duplicate tasks
+- Improvement: Make the Export button 3 dots
+- Fix: Exporting PDF pushed down all texts. So some of the text overlapped with border. 
+
 ## Development
 
 ```bash
