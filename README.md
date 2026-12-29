@@ -19,6 +19,7 @@ A lightweight, responsive 1-year roadmap planner for dragging and stretching pro
 
 - Feature: Duplicate tasks
 - Improvement: Make the Export button 3 dots
+- Improvement: Change cursor on dragging
 - Fix: Exporting PDF pushed down all texts. So some of the text overlapped with border. 
 
 ## Development
